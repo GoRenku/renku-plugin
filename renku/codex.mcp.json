@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "renku-cloud": {
+      "type": "http",
+      "url": "https://app.gorenku.com/mcp",
+      "http_headers": {
+        "Renku-Plugin-Version": "0.6.0"
+      }
+    },
+    "renku": {
+      "type": "stdio",
+      "command": "renku",
+      "args": [
+        "studio",
+        "mcp"
+      ],
+      "enabled": false
+    }
+  }
+}
