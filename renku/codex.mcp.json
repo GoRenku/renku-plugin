@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://app.gorenku.com/mcp",
       "http_headers": {
-        "Renku-Plugin-Version": "0.6.0"
+        "Renku-Plugin-Version": "0.7.0"
       }
     },
     "renku": {

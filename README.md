@@ -2,7 +2,7 @@
 
 > **Generated. Do not edit.** The Renku Skills release makes this repository from
 > [GoRenku/studio-skills](https://github.com/GoRenku/studio-skills)
-> v0.6.0 (commit `8c466644c628ca445ce16ef5d81c676f49b08323`). Every release replaces its contents,
+> v0.7.0 (commit `954f678888ef1eba5cbd0643fb55ebf0d09d9227`). Every release replaces its contents,
 > and GitHub refuses changes from anything but the release. Make skill changes in
 > GoRenku/studio-skills.
 

@@ -17,13 +17,21 @@ Renku runs in one of two places, and a person may use both:
   computer.
 - **This computer**, when the `renku` command runs in the terminal.
 
-With one place available, use it and don't mention the other. With both, work
-where the film the person names lives. When they name none, read the current
-film in each place (`project current --json`, through `renku_command` for
-Renku Cloud and in the terminal for this computer), name both, labelled Renku
-Cloud and This computer, and ask which one. Keep that place for the rest of the
-task. In Codex, open review panels from the connection of the film's place:
-`renku-cloud` for Renku Cloud, `renku` for this computer.
+With one place available, use it and say nothing about the other: no note that
+it is not connected, no caveat that films kept there are not shown, and no
+suggestion to sign in. A person with one place has only that one.
+
+With both, first list the films in each place with `project list --json` and
+read each place's current film with `project current --json`, through
+`renku_command` for Renku Cloud and in the terminal for this computer. Do this
+before any other command, also when the person names a film. The named film is
+in one place: work there, and never run its commands in the other place. It is
+in both places, by title or project name: say so and ask which one before
+reading or changing anything. No film is named: show the films of both places,
+labelled Renku Cloud and This computer with each current film marked, and ask
+which one. Keep that place for the rest of the task. In Codex, open review
+panels from the connection of the film's place: `renku-cloud` for Renku Cloud,
+`renku` for this computer.
 
 While working on this computer, don't bring up Renku Cloud unless the person
 asks for it, even when the app reports that its connection needs sign-in.
@@ -39,6 +47,8 @@ When the person asks for Renku Cloud and its tools are missing:
   `plugin:renku:renku-cloud`; in the ChatGPT app, select Authenticate on
   `renku-cloud` in Settings → MCP servers; in the Codex CLI, run
   `codex mcp login renku-cloud`.
+
+These skills come from version 0.7.0 of the Renku plugin.
 
 ## Renku Cloud
 
@@ -93,7 +103,7 @@ QA images, downloads, crops, or scratch files at the Project root.
 
 Use this skill to critique the current Renku Studio screenplay and persist a durable Screenplay Analysis, plus a Character Arc for each protagonist and key supporting role.
 
-A Screenplay Analysis is critique, evidence, scoring, and suggested improvements. It does not rewrite the screenplay and does not create scene rows.
+A Screenplay Analysis is critique and evidence, the main character's story line, what changes in each Scene, the questions the audience waits on, and suggested improvements. It does not rewrite the screenplay and does not create scene rows.
 
 ## Start Here
 
@@ -115,7 +125,9 @@ A Screenplay Analysis is critique, evidence, scoring, and suggested improvements
      never from FDX markers.
    - `unsupported`: stop before authoring or generation and explain the
      three-act-only restriction from the returned reason.
-4. Author a complete Screenplay Analysis JSON document.
+4. Author a complete Screenplay Analysis JSON document: choose the story line
+   first, then mark every Scene's turn and level, then list the audience
+   questions (see `references/screenplay-analysis-guidance.md`).
 5. Use separate validation for validation-only intent or a review pause.
 6. Fix any validation errors returned by the owning command.
 7. Write through the Renku CLI. An ordinary “Analyze this screenplay” request
@@ -125,7 +137,8 @@ A Screenplay Analysis is critique, evidence, scoring, and suggested improvements
    with `renku cast arc` (see `references/character-arc-cli-workflow.md`). A
    re-analysis always rewrites the arcs too.
 9. Report the active analysis id, the most important critique, and which
-   Cast Members got arcs (and their arc types).
+   Cast Members got arcs (and their arc types). Point the person to the
+   Story Arc in Studio, where the notes list the places worth a look.
 
 Ask only when a missing creative choice materially changes the critique. If the user wants momentum, make a clear assumption and proceed.
 
@@ -199,6 +212,7 @@ renku screenplay analyze show --active --project <project-name> --json
 - Include every accepted key-beat role exactly once. Omit `sceneId` when the
   screenplay does not yet embody a beat instead of inventing a placement.
 - Do not invent timings, runtime, page counts, or post-production metadata.
+  Renku measures where each Scene falls in the film from the screenplay itself.
 - Cite scene ids and evidence when making critique claims.
 - Use production numbers in transient user-facing prose when helpful, but keep
   persisted Screenplay Analysis JSON references durable-id-only.
@@ -214,7 +228,10 @@ renku screenplay analyze show --active --project <project-name> --json
 ## Quality Bar
 
 - Give useful critique with evidence, not generic praise.
-- Score only declared criteria.
-- Default criteria are Dramatic Energy, Stakes, and Character Agency.
+- Mark a turn only where the Scene's value at stake really changes; many
+  Scenes don't turn, and that is useful to know.
+- Name the story line's levels in this film's own words.
+- List the questions a viewer actually carries, with the main one or two
+  marked.
 - Tie every major claim to the current screenplay context.
 - Treat suggested scene additions as options for the user to review.

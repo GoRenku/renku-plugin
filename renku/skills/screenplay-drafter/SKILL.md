@@ -17,13 +17,21 @@ Renku runs in one of two places, and a person may use both:
   computer.
 - **This computer**, when the `renku` command runs in the terminal.
 
-With one place available, use it and don't mention the other. With both, work
-where the film the person names lives. When they name none, read the current
-film in each place (`project current --json`, through `renku_command` for
-Renku Cloud and in the terminal for this computer), name both, labelled Renku
-Cloud and This computer, and ask which one. Keep that place for the rest of the
-task. In Codex, open review panels from the connection of the film's place:
-`renku-cloud` for Renku Cloud, `renku` for this computer.
+With one place available, use it and say nothing about the other: no note that
+it is not connected, no caveat that films kept there are not shown, and no
+suggestion to sign in. A person with one place has only that one.
+
+With both, first list the films in each place with `project list --json` and
+read each place's current film with `project current --json`, through
+`renku_command` for Renku Cloud and in the terminal for this computer. Do this
+before any other command, also when the person names a film. The named film is
+in one place: work there, and never run its commands in the other place. It is
+in both places, by title or project name: say so and ask which one before
+reading or changing anything. No film is named: show the films of both places,
+labelled Renku Cloud and This computer with each current film marked, and ask
+which one. Keep that place for the rest of the task. In Codex, open review
+panels from the connection of the film's place: `renku-cloud` for Renku Cloud,
+`renku` for this computer.
 
 While working on this computer, don't bring up Renku Cloud unless the person
 asks for it, even when the app reports that its connection needs sign-in.
@@ -39,6 +47,8 @@ When the person asks for Renku Cloud and its tools are missing:
   `plugin:renku:renku-cloud`; in the ChatGPT app, select Authenticate on
   `renku-cloud` in Settings → MCP servers; in the Codex CLI, run
   `codex mcp login renku-cloud`.
+
+These skills come from version 0.7.0 of the Renku plugin.
 
 ## Renku Cloud
 
@@ -84,7 +94,7 @@ This skill requires the installed Renku runtime. If `renku` is unavailable, stop
 
 Screenplay commands support `--project <project-name>`; prefer it for a known project. Reuse selection after create or a verified current-project-only handoff instead of reopening. Apply existing operation documents for related changes; one apply validates the complete aggregate. Import reports establish outcome, but retain exact source-backed Screenplay reads and plan 0210 immediate pre-enrichment reads plus result verification. Refresh context after intervening edits or user review.
 
-Consult the relevant CLI reference/help once if syntax is unknown, then reuse verified syntax for this task. Do not discover syntax by attempting mutations. Do not invent `project list`. If a known permission denial blocks cache/output/config or local-network access, explain the requirement and use the authorized host permission flow; do not repeat the denied attempt, read secrets, disable cache persistence, or change permissions. `CLI026` means the mutation succeeded: report the notification warning without replaying the mutation.
+Consult the relevant CLI reference/help once if syntax is unknown, then reuse verified syntax for this task. Do not discover syntax by attempting mutations. If a known permission denial blocks cache/output/config or local-network access, explain the requirement and use the authorized host permission flow; do not repeat the denied attempt, read secrets, disable cache persistence, or change permissions. `CLI026` means the mutation succeeded: report the notification warning without replaying the mutation.
 
 ## Project Workspace
 
@@ -257,6 +267,31 @@ flags. Renku-authored Scenes receive Core-owned production numbers, while FDX
 imports preserve exact optional authored numbers. A production number is not
 identity or canonical order. Do not author it in agent Scene input or infer an
 id from a Section, title, or array position.
+
+### Renumber Scenes
+
+Core never reuses a deleted Scene's number on its own, so after deletions or a
+rewrite the numbers can start late or have gaps (for example 11 to 24). When the
+user asks for clean numbers, or after you deleted or replaced Scenes in a draft,
+offer to renumber; do not renumber without the user's say. Then run:
+
+```bash
+renku screenplay scene-number renumber --project <project-name> --json
+```
+
+- It is all or nothing: every Scene becomes 1 to N in screenplay order, or
+  nothing changes. `changes` lists each old and new number.
+- `applied: true`: tell the user the new numbers.
+- `applied: false` with no warnings: the numbers were already 1 to N.
+- `applied: false` with the `SCREENPLAY_SCENE_RENUMBER_HAS_PRODUCTION_WORK`
+  warning (exit 1): some Scenes that would change already have Scene Beats or
+  Shot Plans. Show the user the warning's list of Scenes, explain that the work
+  stays attached but anyone using the old numbers (call sheets, notes, file
+  names, people) will find a different Scene, and ask whether to go ahead.
+- Only after the user clearly says yes, run it again with `--force`. Never add
+  `--force` on your own, even if an earlier renumber was approved.
+- To undo a renumber, restore the Screenplay revision saved just before it
+  with `renku screenplay revision restore`; the old numbers come back.
 
 Use `sourceOwnership` and the status counts to choose the command path:
 
